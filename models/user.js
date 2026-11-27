@@ -48,6 +48,14 @@ const UserSchema = new mongoose.Schema({
     minlength: 6,
     select: false
   },
+  balance: {
+    type: Number,
+    default: 0
+  },
+  referral_code: {
+    type: String,
+    unique: true,
+  },
   role: {
     type: String,
     enum: ['user', 'admin'],
