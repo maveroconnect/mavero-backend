@@ -30,21 +30,24 @@ const OrderSchema = new mongoose.Schema(
 
 const UserSchema = new mongoose.Schema(
   {
-    name: {
+    firstname: {
       type: String,
-      required: [true, "Please provide a name"],
+      trim: true,
+    },
+    lastname: {
+      type: String,
       trim: true,
     },
     email: {
       type: String,
-      required: [true, "Please provide an email"],
-      unique: true,
       lowercase: true,
       trim: true,
     },
+    phonenumber: {
+      type: String,
+    },
     password: {
       type: String,
-      required: [true, "Please provide a password"],
       minlength: 6,
       select: false,
     },
@@ -58,16 +61,13 @@ const UserSchema = new mongoose.Schema(
     },
     resetCode: {
       type: String,
-      select: false, // hidden from normal queries
     },
     resetCodeExpires: {
       type: Date,
-      select: false,
     },
     resetCodeVerified: {
       type: Boolean,
       default: false,
-      select: false,
     },
     role: {
       type: String,
