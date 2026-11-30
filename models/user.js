@@ -4,22 +4,18 @@ const OrderSchema = new mongoose.Schema(
   {
     type: {
       type: String,
-      required: [true, "Please provide a service type"],
       trim: true,
     },
     description: {
       type: String,
-      required: [true, "Please provide a description"],
       trim: true,
     },
     location: {
       type: String,
-      required: [true, "Please provide a service location"],
       trim: true,
     },
     estimate_price: {
       type: Number,
-      required: [true, "Please provide an estimated price"],
     },
     status: {
       type: String,

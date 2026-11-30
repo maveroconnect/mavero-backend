@@ -12,7 +12,7 @@ router.post('/', async (req, res) => {
     if (!userId || !type || !description || !location) {
       return res.status(400).json({ 
         success: false, 
-        message: 'Please provide userId, type, description, location, and estimate_price' 
+        message: 'Please provide userId, type, description, location' 
       });
     }
 
