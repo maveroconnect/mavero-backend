@@ -102,7 +102,6 @@ router.post('/', async (req, res) => {
 
     // Create user with hashed password + referral info
     const user = await User.create({
-      name: fullName,
       firstname: resolvedFirstname || undefined,
       lastname: resolvedLastname || undefined,
       email,
@@ -123,14 +122,6 @@ router.post('/', async (req, res) => {
     res.status(201).json({
       success: true,
       token: token,
-      user: {
-        id: user._id,
-        name: user.name,
-        email: user.email,
-        role: user.role,
-        referralCode: user.referralCode,
-        balance: user.balance,
-      },
     });
   } catch (error) {
     console.error('Signup error:', error);
