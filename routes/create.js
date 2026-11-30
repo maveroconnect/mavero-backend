@@ -9,7 +9,7 @@ router.post('/', async (req, res) => {
     const { userId, type, description, location, estimate_price } = req.body;
 
     // Validate required fields
-    if (!userId || !type || !description || !location || !estimate_price) {
+    if (!userId || !type || !description || !location) {
       return res.status(400).json({ 
         success: false, 
         message: 'Please provide userId, type, description, location, and estimate_price' 

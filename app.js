@@ -16,6 +16,11 @@ if (!process.env.MONGODB_URI) {
 // Import routes
 const loginRoute = require('./routes/login');
 const signupRoute = require('./routes/signup');
+const createRoute = require('./routes/create')
+const forgotRoute = require('./routes/forgot')
+const getUserRoute = require('./routes/getUser')
+const resetRoute = require('./routes/reset')
+const verifyRoute = require('./routes/verify')
 
 // Initialize app
 const app = express();
@@ -37,6 +42,11 @@ mongoose.connect(process.env.MONGODB_URI)
 // Routes
 app.use('/login', loginRoute);
 app.use('/signup', signupRoute);
+app.use('/create', createRoute);
+app.use('/forgot', forgotRoute);
+app.use('/getUser', getUserRoute);
+app.use('/reset', resetRoute);
+app.use('/verify', verifyRoute);
 
 
 // Root route
