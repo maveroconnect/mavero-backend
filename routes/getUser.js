@@ -7,7 +7,7 @@ const User = require("../models/user.js");
 // @route   GET /me
 // @desc    Get the logged-in user's details
 // @access  Private (Bearer token required)
-router.get("/me", async (req, res) => {
+router.get("/", async (req, res) => {
   try {
     // 1. Get token from Authorization header
     const authHeader = req.headers.authorization;
