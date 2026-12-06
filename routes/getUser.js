@@ -47,7 +47,6 @@ router.get("/", async (req, res) => {
       user: {
         _id: user._id,
         id: user._id,
-        name: user.name,
         firstname: user.firstname || user.name?.split(" ")[0] || "",
         lastname: user.lastname || user.name?.split(" ")[1] || "",
         email: user.email,
